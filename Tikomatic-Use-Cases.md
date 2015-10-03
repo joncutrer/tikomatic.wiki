@@ -9,6 +9,14 @@ Tikomatic command line usage examples and recipes.  For all the examples below w
 ### Specify host/username/password with short options
     tikomatic [command] --host 192.168.1.1 --uadmin --ppassword
 
+### Read host/username/password from an ini file
+    tikomatic [command] -c host.ini
+
+Contents of host.ini
+    host=192.168.1.1
+    username=admin
+    password=password
+
 
 ### Get router uptime
     tikomatic sys:uptime --host 192.168.1.1 --username=admin --password=password
