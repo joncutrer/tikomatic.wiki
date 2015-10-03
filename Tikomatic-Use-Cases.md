@@ -34,7 +34,8 @@ The remainder of the examples on this page will use the -c method of specifying 
     tikomatic sys:reboot -c host.ini
 
     Output:
-    Confirm Reboot?
+    Confirm Reboot?Y
+    Rebooting...
 
 ##### Reboot router (no prompt)
     tikomatic sys:reboot now -c host.ini
