@@ -19,6 +19,7 @@ Tikomatic command line usage examples and recipes.  For all the examples below w
     password=password
     ----------------------
 
+The remainder of the examples on this page will use the -c method of specifying host/user/pass.
 
 ### Get router uptime
     tikomatic sys:uptime --host 192.168.1.1 --username=admin --password=password
