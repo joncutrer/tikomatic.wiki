@@ -1,4 +1,9 @@
-Tikomatic usage examples and recipes
+# Tikomatic usage examples and recipes
+
+### Command line usage help, list available commands
+    tikomatic list
+
+### Get router
 
 ### Get system resources info
     tikomatic sys:res -c host.ini
