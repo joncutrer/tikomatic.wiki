@@ -13,11 +13,11 @@ Tikomatic command line usage examples and recipes.  For all the examples below w
     tikomatic [command] -c host.ini
 
     Contents of host.ini
-    --
+    ----------------------
     host=192.168.1.1
     username=admin
     password=password
-    --
+    ----------------------
 
 
 ### Get router uptime
