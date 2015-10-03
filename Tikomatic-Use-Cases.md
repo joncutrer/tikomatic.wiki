@@ -31,4 +31,37 @@ The remainder of the examples on this page will use the -c method of specifying 
     23h48m53s
 
 ### Reboot router
-    tikomatic sys:reboot --host 192.168.1.1 --username=admin --password=password
+    tikomatic sys:reboot -c host.ini
+
+    Output:
+    Confirm Reboot?
+
+### Reboot router (no prompt)
+    tikomatic sys:reboot now -c host.ini
+
+    Output:
+    Rebooting...
+
+### Reboot router (no prompt)
+    tikomatic sys:reboot now -c host.ini
+
+    Output:
+    Rebooting...
+
+### Reboot router in 10 minutes
+    tikomatic sys:reboot in 10 -c host.ini
+
+    Output:
+    Reboot scheduled
+
+### Get status of pending reboot
+    tikomatic sys:reboot status -c host.ini
+
+    Output:
+    Router will reboot in 3 minutes
+
+### Cancel pending reboot
+    tikomatic sys:reboot cancel -c host.ini
+
+    Output:
+    Reboot canceled
