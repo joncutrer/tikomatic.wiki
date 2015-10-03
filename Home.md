@@ -4,4 +4,4 @@ tikomatic is currently in development and is NOT considered stable.  Experiment 
 
 [[tikomatic Man Page]]
 
-[[Use Cases]]
+[[Tikomatic Use Cases]]
