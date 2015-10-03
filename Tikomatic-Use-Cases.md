@@ -1,7 +1,14 @@
-Tikomatic command line usage examples and recipes
+Tikomatic command line usage examples and recipes.  For all the examples below we assume the target router is 192.168.1.1.
 
 ### Command line usage help, list available commands
     tikomatic list
+
+### Specify host/username/password with long options
+    tikomatic [command] --host 192.168.1.1 --username=admin --password=password
+
+### Specify host/username/password with short options
+    tikomatic [command] --host 192.168.1.1 --uadmin --ppassword
+
 
 ### Get router uptime
     tikomatic sys:uptime --host 192.168.1.1 --username=admin --password=password
@@ -11,4 +18,3 @@ Tikomatic command line usage examples and recipes
 
 ### Reboot router
     tikomatic sys:reboot --host 192.168.1.1 --username=admin --password=password
-
