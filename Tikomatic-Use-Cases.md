@@ -12,7 +12,7 @@ Tikomatic command line usage examples and recipes.  For all the examples below w
 ### Read host/username/password from an ini file
     tikomatic [command] -c host.ini
 
-Contents of host.ini
+    #Contents of host.ini
     host=192.168.1.1
     username=admin
     password=password
