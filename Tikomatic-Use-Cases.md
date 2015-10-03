@@ -1,4 +1,4 @@
-# Tikomatic usage examples and recipes
+Tikomatic command line usage examples and recipes
 
 ### Command line usage help, list available commands
     tikomatic list
