@@ -65,7 +65,10 @@ The remainder of the examples on this page will use the -c method of specifying 
     tikomatic user:active -c ../host.ini
 
     Output:
-    name         address           via
-    admin        192.168.1.105     winbox
-    admin        192.168.1.105     ssh
-    admin        192.168.1.105     api
+    +----+----------------------+-------+---------------+--------+-------+--------+
+    | id | when                 | name  | address       | via    | group | radius |
+    +----+----------------------+-------+---------------+--------+-------+--------+
+    | *1 | oct/03/2015 04:36:37 | admin | 192.168.1.107 | winbox | full  | false  |
+    | *2 | oct/03/2015 04:36:37 | admin | 192.168.1.107 | telnet | full  | false  |
+    | *D | oct/03/2015 05:44:36 | admin | 192.168.1.107 | api    | full  | false  |
+    +----+----------------------+-------+---------------+--------+-------+--------+
