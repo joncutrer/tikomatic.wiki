@@ -59,3 +59,10 @@ The remainder of the examples on this page will use the -c method of specifying 
 
     Output:
     Reboot canceled
+
+##### Print list of active users
+    tikomatic user:active -c ../host.ini
+
+    Output:
+    admin
+    admin
