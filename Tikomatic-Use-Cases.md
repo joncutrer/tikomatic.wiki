@@ -72,3 +72,12 @@ The remainder of the examples on this page will use the -c method of specifying 
     | *2 | oct/03/2015 04:36:37 | admin | 192.168.1.107 | telnet | full  | false  |
     | *D | oct/03/2015 05:44:36 | admin | 192.168.1.107 | api    | full  | false  |
     +----+----------------------+-------+---------------+--------+-------+--------+
+
+##### Print list of IP Addresses
+    tikomatic ip:address -c ../host.ini
+    +-----+------------------+-------------+-----------+------------------+---------+---------+----------+
+    | .id | address          | network     | interface | actual-interface | invalid | dynamic | disabled |
+    +-----+------------------+-------------+-----------+------------------+---------+---------+----------+
+    | *1  | 192.168.1.99/24  | 192.168.1.0 | ether1    | ether1           | false   | false   | false    |
+    | *2  | 192.168.1.112/24 | 192.168.1.0 | ether1    | ether1           | false   | true    | false    |
+    +-----+------------------+-------------+-----------+------------------+---------+---------+----------+
