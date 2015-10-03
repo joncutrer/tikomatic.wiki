@@ -7,3 +7,5 @@ Example usage
 tikomatic reboot --host 1.1.1.1 -uadmin -ppassword
 
 [[Man Page]]
+
+[[Use Cases]]
