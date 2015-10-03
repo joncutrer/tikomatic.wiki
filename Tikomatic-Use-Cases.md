@@ -36,19 +36,13 @@ The remainder of the examples on this page will use the -c method of specifying 
     Output:
     Confirm Reboot?
 
-### Reboot router (no prompt)
+#### Reboot router (no prompt)
     tikomatic sys:reboot now -c host.ini
 
     Output:
     Rebooting...
 
-### Reboot router (no prompt)
-    tikomatic sys:reboot now -c host.ini
-
-    Output:
-    Rebooting...
-
-### Reboot router in 10 minutes
+#### Reboot router in 10 minutes
     tikomatic sys:reboot in 10 -c host.ini
 
     Output:
