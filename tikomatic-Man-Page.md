@@ -1,7 +1,8 @@
 Tikomatic
 =========
 
-Available Commands
+###Available Commands
+
     export                  Export configuration of remote device
     help                    Displays help for a command
     license                 Display Software License
