@@ -25,14 +25,15 @@ Tikomatic
     user:group             Create/Read/Update/Delete user groups
     user:ssh-keys          Get list of user ssh keys
     user:ssh-keys:private  Get list of user private ssh keys
- 
+
+
 export
 ------
 
 * Description: Export configuration of remote device
 * Usage:
 
-  * `export [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `export [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
 Export configuration of remote device
 
@@ -95,18 +96,18 @@ Export configuration of remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -521,12 +522,12 @@ Updates tikomatic to the latest version
 user
 ----
 
-* Description: Create/Read/Update/Delete users on remote device
+* Description: Create/Read/Update/Delete users
 * Usage:
 
-  * `user [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `user [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Create/Read/Update/Delete users on remote device
+Create/Read/Update/Delete users
 
 ### Options:
 
@@ -587,18 +588,18 @@ Create/Read/Update/Delete users on remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -676,9 +677,19 @@ ip:address
 * Description: Work with /ip address(es)
 * Usage:
 
-  * `ip:address [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat] [-f|--format FORMAT]`
+  * `ip:address [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT] [--] [<action>]...`
 
 Work with /ip address(es)
+
+### Arguments:
+
+**action:**
+
+* Name: action
+* Is required: no
+* Is array: yes
+* Description: enable | disable | add | remove
+* Default: `array ()`
 
 ### Options:
 
@@ -739,17 +750,7 @@ Work with /ip address(es)
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
-* Default: `false`
-
-**fformat:**
-
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
-* Is multiple: no
-* Description: Output Format (xml,json,tab,csv
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
 **format:**
@@ -759,7 +760,7 @@ Work with /ip address(es)
 * Accept value: yes
 * Is value required: yes
 * Is multiple: no
-* Description: Output Format
+* Description: Output Format (*table,xml,json,csv,tsv)
 * Default: `NULL`
 
 **help:**
@@ -838,7 +839,7 @@ ip:fw:address-list
 * Description: Work with /ip firewall address-list lists
 * Usage:
 
-  * `ip:fw:address-list [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `ip:fw:address-list [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
 Work with /ip firewall address-list lists
 
@@ -901,18 +902,170 @@ Work with /ip firewall address-list lists
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
+
+**help:**
+
+* Name: `--help`
+* Shortcut: `-h`
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
+* Description: Display this help message
 * Default: `false`
+
+**quiet:**
+
+* Name: `--quiet`
+* Shortcut: `-q`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Do not output any message
+* Default: `false`
+
+**verbose:**
+
+* Name: `--verbose`
+* Shortcut: `-v|-vv|-vvv`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+* Default: `false`
+
+**version:**
+
+* Name: `--version`
+* Shortcut: `-V`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Display this application version
+* Default: `false`
+
+**ansi:**
+
+* Name: `--ansi`
+* Shortcut: <none>
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Force ANSI output
+* Default: `false`
+
+**no-ansi:**
+
+* Name: `--no-ansi`
+* Shortcut: <none>
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Disable ANSI output
+* Default: `false`
+
+**no-interaction:**
+
+* Name: `--no-interaction`
+* Shortcut: `-n`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Do not ask any interactive question
+* Default: `false`
+
+ip:fw:connection
+----------------
+
+* Description: Print active firewall connections
+* Usage:
+
+  * `ip:fw:connection [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
+
+Print active firewall connections
+
+### Options:
+
+**conf:**
+
+* Name: `--conf`
+* Shortcut: `-c`
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Path to ini file containing host,username,password
+* Default: `NULL`
+
+**host:**
+
+* Name: `--host`
+* Shortcut: <none>
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Hostname or IP Address
+* Default: `NULL`
+
+**username:**
+
+* Name: `--username`
+* Shortcut: `-u`
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Description: Login username
+* Default: `NULL`
+
+**password:**
+
+* Name: `--password`
+* Shortcut: `-p`
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Description: Login password
+* Default: `NULL`
+
+**port:**
+
+* Name: `--port`
+* Shortcut: `-P`
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Description: Port providing RouterOS API
+* Default: `8728`
+
+**ssl:**
+
+* Name: `--ssl`
+* Shortcut: `-s`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Connect to API using SSL/TLS
+* Default: `false`
+
+**format:**
+
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -990,7 +1143,7 @@ sys:cpuload
 * Description: Get CPU load of remote device
 * Usage:
 
-  * `sys:cpuload [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `sys:cpuload [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
 Get CPU load of remote device
 
@@ -1053,18 +1206,170 @@ Get CPU load of remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
+
+**help:**
+
+* Name: `--help`
+* Shortcut: `-h`
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
+* Description: Display this help message
 * Default: `false`
+
+**quiet:**
+
+* Name: `--quiet`
+* Shortcut: `-q`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Do not output any message
+* Default: `false`
+
+**verbose:**
+
+* Name: `--verbose`
+* Shortcut: `-v|-vv|-vvv`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
+* Default: `false`
+
+**version:**
+
+* Name: `--version`
+* Shortcut: `-V`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Display this application version
+* Default: `false`
+
+**ansi:**
+
+* Name: `--ansi`
+* Shortcut: <none>
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Force ANSI output
+* Default: `false`
+
+**no-ansi:**
+
+* Name: `--no-ansi`
+* Shortcut: <none>
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Disable ANSI output
+* Default: `false`
+
+**no-interaction:**
+
+* Name: `--no-interaction`
+* Shortcut: `-n`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Do not ask any interactive question
+* Default: `false`
+
+sys:history
+-----------
+
+* Description: Print configuration change history
+* Usage:
+
+  * `sys:history [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
+
+Print configuration change history
+
+### Options:
+
+**conf:**
+
+* Name: `--conf`
+* Shortcut: `-c`
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Path to ini file containing host,username,password
+* Default: `NULL`
+
+**host:**
+
+* Name: `--host`
+* Shortcut: <none>
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Hostname or IP Address
+* Default: `NULL`
+
+**username:**
+
+* Name: `--username`
+* Shortcut: `-u`
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Description: Login username
+* Default: `NULL`
+
+**password:**
+
+* Name: `--password`
+* Shortcut: `-p`
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Description: Login password
+* Default: `NULL`
+
+**port:**
+
+* Name: `--port`
+* Shortcut: `-P`
+* Accept value: yes
+* Is value required: no
+* Is multiple: no
+* Description: Port providing RouterOS API
+* Default: `8728`
+
+**ssl:**
+
+* Name: `--ssl`
+* Shortcut: `-s`
+* Accept value: no
+* Is value required: no
+* Is multiple: no
+* Description: Connect to API using SSL/TLS
+* Default: `false`
+
+**format:**
+
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
+* Is multiple: no
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -1139,12 +1444,12 @@ Get CPU load of remote device
 sys:reboot
 ----------
 
-* Description: Reboot Remote Device
+* Description: Reboot Router
 * Usage:
 
-  * `sys:reboot [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat] [--] [<action>]...`
+  * `sys:reboot [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT] [--] [<action>]...`
 
-Reboot Remote Device
+Reboot Router
 
 ### Arguments:
 
@@ -1215,18 +1520,18 @@ Reboot Remote Device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -1301,12 +1606,12 @@ Reboot Remote Device
 sys:res
 -------
 
-* Description: Get System/Resource info from remote device
+* Description: Get System/Resource info
 * Usage:
 
-  * `sys:res [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `sys:res [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Get System/Resource info from remote device
+Get System/Resource info
 
 ### Options:
 
@@ -1367,18 +1672,18 @@ Get System/Resource info from remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -1450,15 +1755,15 @@ Get System/Resource info from remote device
 * Description: Do not ask any interactive question
 * Default: `false`
 
-sys:res:uptime
---------------
+sys:uptime
+----------
 
-* Description: Get uptime of remote device
+* Description: Get device uptime
 * Usage:
 
-  * `sys:res:uptime [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `sys:uptime [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Get uptime of remote device
+Get device uptime
 
 ### Options:
 
@@ -1519,18 +1824,18 @@ Get uptime of remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -1605,12 +1910,12 @@ Get uptime of remote device
 sys:version
 -----------
 
-* Description: Get ROS version of remote device
+* Description: Get RouterOS software version
 * Usage:
 
-  * `sys:version [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `sys:version [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Get ROS version of remote device
+Get RouterOS software version
 
 ### Options:
 
@@ -1671,18 +1976,18 @@ Get ROS version of remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -1757,12 +2062,12 @@ Get ROS version of remote device
 user:active
 -----------
 
-* Description: Get list of active users on remote device
+* Description: Get list of active users
 * Usage:
 
-  * `user:active [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `user:active [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Get list of active users on remote device
+Get list of active users
 
 ### Options:
 
@@ -1823,18 +2128,18 @@ Get list of active users on remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -1909,12 +2214,12 @@ Get list of active users on remote device
 user:group
 ----------
 
-* Description: Create/Read/Update/Delete user groups on remote device
+* Description: Create/Read/Update/Delete user groups
 * Usage:
 
-  * `user:group [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `user:group [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Create/Read/Update/Delete user groups on remote device
+Create/Read/Update/Delete user groups
 
 ### Options:
 
@@ -1975,18 +2280,18 @@ Create/Read/Update/Delete user groups on remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -2061,12 +2366,12 @@ Create/Read/Update/Delete user groups on remote device
 user:ssh-keys
 -------------
 
-* Description: Get list of user ssh keys on remote device
+* Description: Get list of user ssh keys
 * Usage:
 
-  * `user:ssh-keys [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `user:ssh-keys [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Get list of user ssh keys on remote device
+Get list of user ssh keys
 
 ### Options:
 
@@ -2127,18 +2432,18 @@ Get list of user ssh keys on remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
@@ -2213,12 +2518,12 @@ Get list of user ssh keys on remote device
 user:ssh-keys:private
 ---------------------
 
-* Description: Get list of user private ssh keys on remote device
+* Description: Get list of user private ssh keys
 * Usage:
 
-  * `user:ssh-keys:private [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-ff|--fformat]`
+  * `user:ssh-keys:private [-c|--conf CONF] [--host HOST] [-u|--username [USERNAME]] [-p|--password [PASSWORD]] [-P|--port [PORT]] [-s|--ssl] [-f|--format FORMAT]`
 
-Get list of user private ssh keys on remote device
+Get list of user private ssh keys
 
 ### Options:
 
@@ -2279,18 +2584,18 @@ Get list of user private ssh keys on remote device
 * Accept value: no
 * Is value required: no
 * Is multiple: no
-* Description: Try to use SSL/TLS for the connection
+* Description: Connect to API using SSL/TLS
 * Default: `false`
 
-**fformat:**
+**format:**
 
-* Name: `--fformat`
-* Shortcut: `-ff`
-* Accept value: no
-* Is value required: no
+* Name: `--format`
+* Shortcut: `-f`
+* Accept value: yes
+* Is value required: yes
 * Is multiple: no
-* Description: Output Format (xml,json,tab,csv
-* Default: `false`
+* Description: Output Format (*table,xml,json,csv,tsv)
+* Default: `NULL`
 
 **help:**
 
