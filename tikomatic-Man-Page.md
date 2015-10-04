@@ -2,25 +2,29 @@ Tikomatic
 =========
 
 ###Available Commands
-
-    export                  Export configuration of remote device
-    help                    Displays help for a command
-    license                 Display Software License
-    list                    Lists commands
-    update                  Updates tikomatic to the latest version
-    user                    Create/Read/Update/Delete users on remote device
-    ip:address              Work with /ip address(es)
-    ip:fw:address-list      Work with /ip firewall address-list lists
-    sys:cpuload             Get CPU load of remote device
-    sys:reboot              Reboot Remote Device
-    sys:res                 Get System/Resource info from remote device
-    sys:res:uptime          Get uptime of remote device
-    sys:version             Get ROS version of remote device
-    user:active             Get list of active users on remote device
-    user:group              Create/Read/Update/Delete user groups on remote device
-    user:ssh-keys           Get list of user ssh keys on remote device
-    user:ssh-keys:private   Get list of user private ssh keys on remote device
-
+   export                 Export configuration of remote device
+   help                   Displays help for a command
+   license                Display Software License
+   list                   Lists commands
+   update                 Updates tikomatic to the latest version
+   user                   Create/Read/Update/Delete users
+   ip
+   ip:address             Work with /ip address(es)
+   ip:fw:address-list     Work with /ip firewall address-list lists
+   ip:fw:connection       Print active firewall connections
+   sys
+   sys:cpuload            Get CPU load of remote device
+   sys:history            Print configuration change history
+   sys:reboot             Reboot Router
+   sys:res                Get System/Resource info
+   sys:uptime             Get device uptime
+   sys:version            Get RouterOS software version
+   user
+   user:active            Get list of active users
+   user:group             Create/Read/Update/Delete user groups
+   user:ssh-keys          Get list of user ssh keys
+   user:ssh-keys:private  Get list of user private ssh keys
+ 
 export
 ------
 
